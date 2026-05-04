@@ -13,10 +13,18 @@ from scenes.glut4 import Glut4Scene
 from scenes.mitochondria import MitochondriaScene
 from scenes.conclusion import ConclusionScene
 
+# Hose video scenes
+from scenes.hose_intro import HoseIntroScene
+from scenes.hose_overfill import HoseOverfillScene
+from scenes.hose_thumb import HoseThumbScene
+from scenes.hose_pipe import HosePipeScene
+from scenes.hose_release import HoseReleaseScene
+
 
 # ─── Scene registry ──────────────────────────────────────────────────────────
 
 SCENE_REGISTRY = {
+    # Insulin scenes
     "intro": IntroScene,
     "bloodstream": BloodstreamScene,
     "pancreas": PancreasScene,
@@ -24,6 +32,12 @@ SCENE_REGISTRY = {
     "glut4": Glut4Scene,
     "mitochondria": MitochondriaScene,
     "conclusion": ConclusionScene,
+    # Hose scenes
+    "hose_intro": HoseIntroScene,
+    "hose_overfill": HoseOverfillScene,
+    "hose_thumb": HoseThumbScene,
+    "hose_pipe": HosePipeScene,
+    "hose_release": HoseReleaseScene,
 }
 
 

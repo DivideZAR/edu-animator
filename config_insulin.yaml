@@ -1,0 +1,61 @@
+# Edu-Animator Configuration
+# Edit this file to customize your animation video.
+
+# ─── Video Settings ──────────────────────────────────────────────────────
+duration: 120        # total video length in seconds
+fps: 30
+resolution: [1920, 1080]
+
+# ─── Color Palette ───────────────────────────────────────────────────────
+color_background: [24, 24, 42]
+color_primary: [255, 107, 107]      # Coral — used for titles, pancreas
+color_secondary: [255, 217, 61]     # Yellow — used for receptor, highlights
+color_accent: [107, 203, 119]       # Green — glucose, GLUT4
+color_blue: [100, 180, 255]         # Sky blue — cascade, signals
+color_purple: [180, 120, 255]       # Purple — mitochondria
+
+# ─── Fonts ────────────────────────────────────────────────────────────────
+fonts:
+  title: 52
+  body: 30
+  label: 24
+  small: 20
+
+# ─── Scene Definitions ────────────────────────────────────────────────────
+# Each scene runs for `duration` seconds. Its render() method receives
+# local_t = 0→1 over that period. Scene text content is customizable here.
+scenes:
+  intro:
+    duration: 5.79
+    title: "How Insulin Works"
+    subtitle: "at the Cellular Level"
+    tagline: "A detailed look at glucose metabolism"
+
+  bloodstream:
+    duration: 16.1
+    title: "Bloodstream: Rising Glucose Levels"
+
+  pancreas:
+    duration: 14.38
+    title: "Pancreas Releases Insulin"
+
+  receptor:
+    duration: 21.17
+    title: "Insulin Binds to Receptor"
+
+  glut4:
+    duration: 19.68
+    title: "Glucose Enters the Cell"
+
+  mitochondria:
+    duration: 18.17
+    title: "Cellular Respiration: Making Energy"
+
+  conclusion:
+    duration: 24.71
+    title: "Type 2 Diabetes"
+
+# ─── Output Paths ─────────────────────────────────────────────────────────
+output_video: "output/animation_noaudio.mp4"
+output_final: "output/final_video.mp4"
+audio_path: "audio/narration_full.mp3"

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.swp
+output/*.mp4
+output/*.mov
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+audio/*.wav
+audio/*.ogg
+audio/*.raw
+audio/*.mp3
+*.tmp

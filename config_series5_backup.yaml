@@ -1,0 +1,53 @@
+# Part 5 — The Hunger Trap
+# Merge these entries into your root config.yaml
+
+duration: 120
+fps: 30
+resolution: [1920, 1080]
+
+color_background: [20, 25, 40]
+color_danger:     [255, 80, 80]
+color_health:     [100, 220, 120]
+color_insulin:    [255, 217, 61]
+color_text:       [255, 255, 255]
+
+color_primary:    [255, 80, 80]
+color_secondary:  [255, 217, 61]
+color_accent:     [100, 220, 120]
+
+fonts:
+  title: 52
+  body:  30
+  label: 24
+  small: 20
+
+scenes:
+  hunger_paradox:
+    duration: 30
+    title: "The Hunger Paradox"
+    subtitle: "Hormones Hijacking Your Brain"
+
+  storage_burning:
+    duration: 30
+    title: "Storage vs. Burning"
+    subtitle: "Fat Cells Under Insulin Control"
+
+  energy_vault:
+    duration: 30
+    title: "The Energy Vault"
+    subtitle: "Locked Out of Your Own Fuel"
+
+  breaking_cycle:
+    duration: 30
+    title: "Breaking the Cycle"
+    subtitle: "Lower Insulin, Open the Vault"
+
+scene_audio:
+  - path: "audio/s5_paradox.wav"
+    start_ms: 0
+  - path: "audio/s5_storage.wav"
+    start_ms: 30000
+  - path: "audio/s5_vault.wav"
+    start_ms: 60000
+  - path: "audio/s5_break_cycle.wav"
+    start_ms: 90000

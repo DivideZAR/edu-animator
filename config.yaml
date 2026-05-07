@@ -1,43 +1,54 @@
-# Edu-Animator Configuration — Hose Guide to Insulin & Blood Pressure
-duration: 90
+duration: 120
 fps: 30
 resolution: [1920, 1080]
 
-# Color palette
-color_background: [20, 25, 40]
-color_hose_blue: [70, 150, 255]
-color_water_blue: [50, 180, 255]
-color_pressure_red: [255, 80, 80]
-color_healthy_green: [100, 220, 120]
-color_thumb_skin: [240, 200, 170]
-color_rust_brown: [160, 110, 60]
-color_pipe_gray: [140, 140, 150]
-color_food_warm: [240, 200, 100]
+# Color palette — RGB tuples
+color_background:     [20, 25, 40]
+color_primary:        [255, 107, 107]
+color_secondary:      [255, 217, 61]
+color_accent:         [107, 203, 119]
+color_hose_blue:      [70, 150, 255]
+color_water_blue:     [50, 180, 255]
+color_pressure_red:   [255, 80, 80]
+color_healthy_green:  [100, 220, 120]
+color_insulin:        [255, 217, 61]
+color_sodium:         [255, 160, 60]
+color_white:          [255, 255, 255]
+color_muted:          [160, 170, 200]
 
 fonts:
   title: 52
-  body: 36
+  body: 30
   label: 24
   small: 20
 
 scenes:
-  hose_intro:
-    duration: 15.0
-    title: "Blood vessels are flexible garden hoses."
-  hose_overfill:
-    duration: 25.0
-    title: "High insulin tells kidneys to hold sodium and water — overfilling the hose."
-  hose_thumb:
-    duration: 25.0
-    title: "Chronic stress response tightens blood vessels."
-  hose_pipe:
-    duration: 15.0
-    title: "Glycation turns stretchy vessels into stiff pipes."
-  hose_release:
-    duration: 10.0
-    title: "Fix insulin resistance — lift the lock."
+  salt_myth:
+    duration: 30
+    title: "The Overfilled Hose"
+    subtitle: "Part 6 — Why Insulin, Not Salt, Commands Your Blood Pressure"
 
-# Output
-output_video: "output/animation_noaudio.mp4"
-output_final: "output/final_video.mp4"
-audio_path: "audio/narration_full.mp3"
+  safety_valve:
+    duration: 30
+    title: "The Kidney's Safety Valve"
+    subtitle: "Pressure Diuresis vs. Insulin Override"
+
+  bulging_vessels:
+    duration: 30
+    title: "The Garden Hose Analogy"
+    subtitle: "Water Follows Salt — Pressure Has Nowhere to Go"
+
+  addressing_root:
+    duration: 30
+    title: "Fix the Root, Not the Symptom"
+    subtitle: "Why Salt Restriction Alone Fails"
+
+scene_audio:
+  - path: "audio/s6_salt_myth.wav"
+    start_ms: 0
+  - path: "audio/s6_safety_valve.wav"
+    start_ms: 30000
+  - path: "audio/s6_bulging_vessels.wav"
+    start_ms: 60000
+  - path: "audio/s6_addressing_root.wav"
+    start_ms: 90000

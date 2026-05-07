@@ -1,45 +1,22 @@
-"""
-Main renderer — orchestrates frame generation and video encoding.
-"""
+"""Main renderer — orchestrates frame generation and video encoding."""
 import os, sys, math, tempfile, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 from core.scene_base import BaseScene
-from scenes.intro import IntroScene
-from scenes.bloodstream import BloodstreamScene
-from scenes.pancreas import PancreasScene
-from scenes.receptor import ReceptorScene
-from scenes.glut4 import Glut4Scene
-from scenes.mitochondria import MitochondriaScene
-from scenes.conclusion import ConclusionScene
-
-# Hose video scenes
-from scenes.hose_intro import HoseIntroScene
-from scenes.hose_overfill import HoseOverfillScene
-from scenes.hose_thumb import HoseThumbScene
-from scenes.hose_pipe import HosePipeScene
-from scenes.hose_release import HoseReleaseScene
-
+from scenes.salt_myth import Salt_MythScene
+from scenes.safety_valve import Safety_ValveScene
+from scenes.bulging_vessels import Bulging_VesselsScene
+from scenes.addressing_root import Addressing_RootScene
 
 # ─── Scene registry ──────────────────────────────────────────────────────────
 
 SCENE_REGISTRY = {
-    # Insulin scenes
-    "intro": IntroScene,
-    "bloodstream": BloodstreamScene,
-    "pancreas": PancreasScene,
-    "receptor": ReceptorScene,
-    "glut4": Glut4Scene,
-    "mitochondria": MitochondriaScene,
-    "conclusion": ConclusionScene,
-    # Hose scenes
-    "hose_intro": HoseIntroScene,
-    "hose_overfill": HoseOverfillScene,
-    "hose_thumb": HoseThumbScene,
-    "hose_pipe": HosePipeScene,
-    "hose_release": HoseReleaseScene,
+    # Series 6: The Overfilled Hose
+    "salt_myth": Salt_MythScene,
+    "safety_valve": Safety_ValveScene,
+    "bulging_vessels": Bulging_VesselsScene,
+    "addressing_root": Addressing_RootScene,
 }
-
 
 def _tuplify(obj):
     """Recursively convert lists to tuples (PIL needs tuples for colors)."""
@@ -125,7 +102,7 @@ class Renderer:
             self.scenes.append(bs)
 
     def get_scene(self, t):
-        """Return (scene, local_t) for time t in seconds."""
+        """Return (scene, local_t) for time t = seconds."""
         for scene in self.scenes:
             if scene.start_time <= t < scene.end_time:
                 local_t = (t - scene.start_time) / scene.duration

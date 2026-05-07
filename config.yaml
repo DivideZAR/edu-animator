@@ -1,20 +1,21 @@
-duration: 120
+# config.yaml — Rusting from Within (Part 7)
+duration: 270
 fps: 30
 resolution: [1920, 1080]
 
-# Color palette — RGB tuples
-color_background:     [20, 25, 40]
-color_primary:        [255, 107, 107]
-color_secondary:      [255, 217, 61]
-color_accent:         [107, 203, 119]
-color_hose_blue:      [70, 150, 255]
-color_water_blue:     [50, 180, 255]
-color_pressure_red:   [255, 80, 80]
-color_healthy_green:  [100, 220, 120]
-color_insulin:        [255, 217, 61]
-color_sodium:         [255, 160, 60]
-color_white:          [255, 255, 255]
-color_muted:          [160, 170, 200]
+# Color palette (RGB lists — YAML loads as lists, renderer converts to tuples)
+color_background: [20, 25, 40]
+color_rust_brown: [160, 110, 60]
+color_inflammation_red: [255, 80, 80]
+color_healthy_blue: [100, 220, 120]
+color_artery_pink: [255, 180, 180]
+color_plaque_yellow: [255, 217, 61]
+color_smoke_gray: [120, 120, 130]
+color_acid_green: [180, 200, 100]
+color_insulin: [255, 217, 61]
+color_primary: [255, 80, 80]
+color_secondary: [255, 217, 61]
+color_accent: [100, 220, 120]
 
 fonts:
   title: 52
@@ -23,32 +24,46 @@ fonts:
   small: 20
 
 scenes:
-  salt_myth:
-    duration: 30
-    title: "The Overfilled Hose"
-    subtitle: "Part 6 — Why Insulin, Not Salt, Commands Your Blood Pressure"
+  engine_never_stops:
+    duration: 45
+    title: "Inflammation: The Idling Engine"
+    subtitle: "Chronic low-grade heat, wear & tear"
 
-  safety_valve:
-    duration: 30
-    title: "The Kidney's Safety Valve"
-    subtitle: "Pressure Diuresis vs. Insulin Override"
+  chemical_friction:
+    duration: 45
+    title: "Chemical Friction"
+    subtitle: "LDL: The Repair Vehicle"
 
-  bulging_vessels:
-    duration: 30
-    title: "The Garden Hose Analogy"
-    subtitle: "Water Follows Salt — Pressure Has Nowhere to Go"
+  plaque_trap:
+    duration: 45
+    title: "The Plaque Trap"
+    subtitle: "Layer by layer — until rupture"
 
-  addressing_root:
-    duration: 30
-    title: "Fix the Root, Not the Symptom"
-    subtitle: "Why Salt Restriction Alone Fails"
+  sticky_sugar:
+    duration: 45
+    title: "Sticky Sugar & AGEs"
+    subtitle: "Glycation: Stiffening Your Vessels"
+
+  rusty_mitochondria:
+    duration: 45
+    title: "Rusty Mitochondria"
+    subtitle: "Free Radicals & Oxidative Stress"
+
+  acidic_joints:
+    duration: 45
+    title: "Acidic Joints"
+    subtitle: "Chemical Insult on Cartilage & Bone"
 
 scene_audio:
-  - path: "audio/s6_salt_myth.wav"
+  - path: "audio/s7_engine_never_stops.wav"
     start_ms: 0
-  - path: "audio/s6_safety_valve.wav"
-    start_ms: 30000
-  - path: "audio/s6_bulging_vessels.wav"
-    start_ms: 60000
-  - path: "audio/s6_addressing_root.wav"
+  - path: "audio/s7_chemical_friction.wav"
+    start_ms: 45000
+  - path: "audio/s7_plaque_trap.wav"
     start_ms: 90000
+  - path: "audio/s7_sticky_sugar.wav"
+    start_ms: 135000
+  - path: "audio/s7_rusty_mitochondria.wav"
+    start_ms: 180000
+  - path: "audio/s7_acidic_joints.wav"
+    start_ms: 225000

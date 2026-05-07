@@ -3,19 +3,23 @@ import os, sys, math, tempfile, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 from core.scene_base import BaseScene
-from scenes.salt_myth import Salt_MythScene
-from scenes.safety_valve import Safety_ValveScene
-from scenes.bulging_vessels import Bulging_VesselsScene
-from scenes.addressing_root import Addressing_RootScene
+from scenes.engine_never_stops import EngineNeverStopsScene
+from scenes.chemical_friction import ChemicalFrictionScene
+from scenes.plaque_trap import PlaqueTraapScene
+from scenes.sticky_sugar import StickySugarScene
+from scenes.rusty_mitochondria import RustyMitoScene
+from scenes.acidic_joints import AcidicJointsScene
 
 # ─── Scene registry ──────────────────────────────────────────────────────────
 
 SCENE_REGISTRY = {
-    # Series 6: The Overfilled Hose
-    "salt_myth": Salt_MythScene,
-    "safety_valve": Safety_ValveScene,
-    "bulging_vessels": Bulging_VesselsScene,
-    "addressing_root": Addressing_RootScene,
+    # Series 7: Rusting from Within
+    "engine_never_stops": EngineNeverStopsScene,
+    "chemical_friction": ChemicalFrictionScene,
+    "plaque_trap": PlaqueTraapScene,
+    "sticky_sugar": StickySugarScene,
+    "rusty_mitochondria": RustyMitoScene,
+    "acidic_joints": AcidicJointsScene,
 }
 
 def _tuplify(obj):

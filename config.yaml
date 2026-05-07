@@ -3,6 +3,12 @@ duration: 270
 fps: 30
 resolution: [1920, 1080]
 
+# Output configuration
+output:
+  dir: "output/series7"
+  video: "07_rusting_from_within_noaudio.mp4"
+  final: "07_rusting_from_within.mp4"
+
 # Color palette (RGB lists — YAML loads as lists, renderer converts to tuples)
 color_background: [20, 25, 40]
 color_rust_brown: [160, 110, 60]

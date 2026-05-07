@@ -67,8 +67,59 @@ def concat_audio(audio_files, output_path, sample_rate=44100):
     return output_path
 
 
+def compose_multi_scene_audio(scene_audio, output_path, total_duration=120):
+    """Composite multiple audio segments into their respective scene time windows.
+
+    Args:
+        scene_audio: list of (wav_path, start_ms) tuples.
+                     audio plays at start_ms and continues naturally.
+                     no padding, no trailing silence.
+        output_path: output MP3 path
+        total_duration: video length (used for trim)
+    """
+    if not scene_audio:
+        return
+
+    # Build filter_complex for adelay + amix
+    # Each audio track delayed to its start position, then mixed
+    inputs = []
+    filter_parts = []
+    for i, (wav_path, start_ms) in enumerate(scene_audio):
+        inputs.extend(["-i", wav_path])
+        # adelay expects milliseconds (with '|ms' suffix) or just ms
+        delay_ms = int(start_ms)
+        filter_parts.append(f"[{i}:a]adelay={delay_ms}|{delay_ms}[d{i}]")
+
+    filter_str = ";".join(filter_parts) + ";" + \
+                 "".join(f"[d{i}]" for i in range(len(scene_audio))) + \
+                 f"amix=inputs={len(scene_audio)}:duration=longest:normalize=0[outa]"
+
+    concat_raw = os.path.join(os.path.dirname(output_path) or ".", "_multiscene_raw.tmp")
+    cmd = [
+        "ffmpeg", "-y",
+        *inputs,
+        "-filter_complex", filter_str,
+        "-map", "[outa]",
+        "-t", str(total_duration),
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        output_path,
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"FFmpeg error: {result.stderr[-500:]}", flush=True)
+    else:
+        dur_result = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "csv=p=0", output_path],
+            capture_output=True, text=True
+        )
+        dur = float(dur_result.stdout.strip()) if dur_result.stdout.strip() else 0
+        print(f"  Multi-scene audio: {dur:.2f}s (no padding)", flush=True)
+    return output_path
+
+
 def compose_video_audio(video_path, audio_path, output_path, total_duration=120):
-    """Composite video with audio, padding/shortening to match duration."""
+    """Composite video with a single audio track, padding to total_duration."""
     cmd = [
         "ffmpeg", "-y",
         "-i", video_path,
